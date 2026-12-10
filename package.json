@@ -1,0 +1,19 @@
+{
+  "name": "aspose-barcode-nodejs-examples",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Usage examples for Aspose.BarCode for Node.js via Java",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test examples/quickstart/quick-generation.js examples/quickstart/quick-recognition.js",
+    "quickstart:generation": "node --test examples/quickstart/quick-generation.js",
+    "quickstart:recognition": "node --test examples/quickstart/quick-recognition.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "aspose.barcode": "26.11.0"
+  }
+}
