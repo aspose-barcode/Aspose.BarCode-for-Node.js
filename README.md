@@ -4,7 +4,7 @@ Runnable JavaScript examples for generating and recognizing barcodes with Aspose
 
 ## Quick start
 
-Install Node.js 18 or later and a supported JDK. The CI workflow uses Node.js 24 and JDK 21. See the <a href="https://docs.aspose.com/barcode/nodejsjava/installation/" target="_blank" rel="noopener noreferrer">installation guide</a> for platform requirements.
+Install Node.js 22 or later and a supported JDK. The CI workflow runs on Node.js 22 and 24 with JDK 21. See the <a href="https://docs.aspose.com/barcode/nodejsjava/installation/" target="_blank" rel="noopener noreferrer">installation guide</a> for platform requirements.
 
 Run these commands from the repository root.
 

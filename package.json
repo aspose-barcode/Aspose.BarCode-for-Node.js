@@ -11,7 +11,7 @@
     "quickstart:recognition": "node --test examples/quickstart/quick-recognition.example.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "dependencies": {
     "aspose.barcode": "26.11.0"
