@@ -6,9 +6,9 @@
   "license": "MIT",
   "type": "commonjs",
   "scripts": {
-    "test": "node --test examples/quickstart/quick-generation.js examples/quickstart/quick-recognition.js",
-    "quickstart:generation": "node --test examples/quickstart/quick-generation.js",
-    "quickstart:recognition": "node --test examples/quickstart/quick-recognition.js"
+    "test": "node scripts/test-examples.js",
+    "quickstart:generation": "node --test examples/quickstart/quick-generation.example.js",
+    "quickstart:recognition": "node --test examples/quickstart/quick-recognition.example.js"
   },
   "engines": {
     "node": ">=18"

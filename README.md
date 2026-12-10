@@ -13,12 +13,12 @@ npm ci
 npm test
 ```
 
-The project uses the built-in Node.js test runner and pins `aspose.barcode` to `26.11.0`.
+The project pins `aspose.barcode` to `26.11.0`. The `npm test` command finds every `*.example.js` file under `examples/` and runs those files with the built-in Node.js test runner. Use the same suffix for new executable examples to include them in the next run.
 
 | Example file | Run separately | What it shows |
 | --- | --- | --- |
-| [quick-generation.js](examples/quickstart/quick-generation.js) | `npm run quickstart:generation` | Generate Code 128, QR Code and EAN-13 as PNG files, and generate a Code 39 image in memory. |
-| [quick-recognition.js](examples/quickstart/quick-recognition.js) | `npm run quickstart:recognition` | Read files, buffers and Base64 data, select decode types, and apply regions of interest and quality settings. |
+| [quick-generation.example.js](examples/quickstart/quick-generation.example.js) | `npm run quickstart:generation` | Generate Code 128, QR Code and EAN-13 as PNG files, and generate a Code 39 image in memory. |
+| [quick-recognition.example.js](examples/quickstart/quick-recognition.example.js) | `npm run quickstart:recognition` | Read files, buffers and Base64 data, select decode types, and apply regions of interest and quality settings. |
 
 The generation examples write PNG files to `output/quickstart/`. The recognition examples use the PNG samples in [data/recognition/quickstart](data/recognition/quickstart/). To run the recognition examples against another copy of those samples, set `ASPOSE_BARCODE_FIXTURES` to its directory.
 
@@ -53,4 +53,4 @@ ASPOSE_BARCODE_NODEJS_LICENSE=/path/to/Aspose.BarCode.lic npm test
 | `data/` | Input files for examples. |
 | `output/` | Generated files. Git ignores this directory. |
 
-GitHub Actions runs both Quick Start files on pushes and pull requests. See the [CI workflow](.github/workflows/ci.yml).
+GitHub Actions runs `npm test` on pushes and pull requests. See the [CI workflow](.github/workflows/ci.yml).
