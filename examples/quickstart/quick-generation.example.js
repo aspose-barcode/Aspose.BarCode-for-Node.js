@@ -62,3 +62,19 @@ test('generates a Code 39 image in memory', () => {
     const reader = new BarCodeReader(imageBytes, null, DecodeType.CODE_39);
     assertSingleBarcode(reader, DecodeType.CODE_39, codeText);
 });
+
+test('generates Data Matrix, PDF417, and GS1-128 images', () => {
+    const samples = [
+        [EncodeTypes.DATA_MATRIX, DecodeType.DATA_MATRIX, 'QUICK-START-DM', 'datamatrix.png'],
+        [EncodeTypes.PDF_417, DecodeType.PDF_417, 'QUICK-START-PDF417', 'pdf417.png'],
+        [EncodeTypes.GS_1_CODE_128, DecodeType.GS_1_CODE_128, '(01)09506000134352(10)LOT123', 'gs1-128.png']
+    ];
+    for (const [encodeType, decodeType, codeText, fileName] of samples) {
+        const generator = new BarcodeGenerator(encodeType, codeText);
+        const file = join(output, fileName);
+        generator.save(file, BarCodeImageFormat.PNG);
+
+        const reader = new BarCodeReader(file, null, decodeType);
+        assertSingleBarcode(reader, decodeType, licenseApplied ? codeText : undefined);
+    }
+});
