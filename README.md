@@ -17,10 +17,20 @@ The project pins `aspose.barcode` to `26.11.0`. The `npm test` command finds eve
 
 | Example file | Run separately | What it shows |
 | --- | --- | --- |
-| [quick-generation.example.js](examples/quickstart/quick-generation.example.js) | `npm run quickstart:generation` | Generate Code 128, QR Code and EAN-13 as PNG files, and generate a Code 39 image in memory. |
+| [quick-generation.example.js](examples/quickstart/quick-generation.example.js) | `npm run quickstart:generation` | Generate linear and matrix symbols, including Code 128, QR, EAN-13, Data Matrix, PDF417, and GS1-128. |
 | [quick-recognition.example.js](examples/quickstart/quick-recognition.example.js) | `npm run quickstart:recognition` | Read files, buffers and Base64 data, select decode types, and apply regions of interest and quality settings. |
 
 The generation examples write PNG files to `output/quickstart/`. The recognition examples use the PNG samples in [data/recognition/quickstart](data/recognition/quickstart/). To run the recognition examples against another copy of those samples, set `ASPOSE_BARCODE_FIXTURES` to its directory.
+
+## Developer Guide examples
+
+| Topic | Examples |
+| --- | --- |
+| Barcode generation | [examples/generation](examples/generation/) |
+| Barcode recognition | [examples/recognition](examples/recognition/) |
+| Complex barcodes | [examples/complex](examples/complex/) |
+
+Run an individual example with `node --test examples/generation/overview/generate-code128.example.js`. The Developer Guide examples save generated images under `output/developer-guide/`. Recognition fixtures include samples from the <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Java/tree/master/src/test/resources" target="_blank" rel="noopener noreferrer">Java examples repository</a>. See the [license notice](data/recognition/LICENSE.java-examples) for the reused fixtures.
 
 ## Optional product license
 
