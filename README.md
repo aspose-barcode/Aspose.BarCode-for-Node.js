@@ -4,7 +4,7 @@ Runnable JavaScript examples for generating and recognizing barcodes with Aspose
 
 ## Quick start
 
-Install Node.js 22 or later and a supported JDK. The CI workflow runs on Node.js 22 and 24 with JDK 21. See the <a href="https://docs.aspose.com/barcode/nodejsjava/installation/" target="_blank" rel="noopener noreferrer">installation guide</a> for platform requirements.
+Install Node.js 22 or later and a supported JDK. The examples have been tested with Node.js 22 and 24 and JDK 21. See the <a href="https://docs.aspose.com/barcode/nodejsjava/installation/" target="_blank" rel="noopener noreferrer">installation guide</a> for platform requirements.
 
 Run these commands from the repository root.
 
@@ -20,7 +20,7 @@ The project pins `aspose.barcode` to `26.11.0`. The `npm test` command finds eve
 | [quick-generation.example.js](examples/quickstart/quick-generation.example.js) | `npm run quickstart:generation` | Generate linear and matrix symbols, including Code 128, QR, EAN-13, Data Matrix, PDF417, and GS1-128. |
 | [quick-recognition.example.js](examples/quickstart/quick-recognition.example.js) | `npm run quickstart:recognition` | Read files, buffers and Base64 data, select decode types, and apply regions of interest and quality settings. |
 
-The generation examples write PNG files to `output/quickstart/`. The recognition examples use the PNG samples in [data/recognition/quickstart](data/recognition/quickstart/). To run the recognition examples against another copy of those samples, set `ASPOSE_BARCODE_FIXTURES` to its directory.
+The generation examples write PNG files to `output/quickstart/`. The recognition examples use the PNG samples in [data/quickstart](data/quickstart/). Set `ASPOSE_BARCODE_FIXTURES` to use another copy of these samples in Quick Start and the recognition examples that share them. This setting leaves the other input directories unchanged.
 
 ## Developer Guide examples
 
@@ -30,7 +30,7 @@ The generation examples write PNG files to `output/quickstart/`. The recognition
 | Barcode recognition | [examples/recognition](examples/recognition/) |
 | Complex barcodes | [examples/complex](examples/complex/) |
 
-Run an individual example with `node --test examples/generation/overview/generate-code128.example.js`. The Developer Guide examples save generated images under `output/developer-guide/`. Recognition fixtures include samples from the <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Java/tree/master/src/test/resources" target="_blank" rel="noopener noreferrer">Java examples repository</a>. See the [license notice](data/recognition/LICENSE.java-examples) for the reused fixtures.
+Run an individual example with `node --test examples/generation/overview/generate-code128.example.js`. The Developer Guide examples save generated images under `output/developer-guide/`. Recognition fixtures include samples from the <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Java/tree/master/src/test/resources" target="_blank" rel="noopener noreferrer">Java examples repository</a>.
 
 ## Optional product license
 
@@ -51,6 +51,18 @@ npm test
 ASPOSE_BARCODE_NODEJS_LICENSE=/path/to/Aspose.BarCode.lic npm test
 ```
 
+## Create an archive
+
+Run the PowerShell script from the project root.
+
+```powershell
+.\scripts\create-examples-archive.ps1
+```
+
+The script copies the project to a temporary directory, writes `$env:TEMP\examples.zip` and removes its temporary copy. Running it again replaces the previous archive. Extract the ZIP into an empty folder, then run `npm ci` and `npm test` there.
+
+The script skips `.git`, `.github`, `.idea`, `node_modules` and `output` directories, symbolic links, junctions and `data/license/Aspose.BarCode.NodeJsviaJava.256.lic`. Check for other local files before sharing the archive. Git ignore rules do not control its contents.
+
 ## Repository layout
 
 | Directory | Contents |
@@ -60,7 +72,11 @@ ASPOSE_BARCODE_NODEJS_LICENSE=/path/to/Aspose.BarCode.lic npm test
 | `examples/generation/` | Topic directories for the barcode generation examples. |
 | `examples/recognition/` | Topic directories for the barcode recognition examples. |
 | `examples/complex/` | Directory for complex barcode examples. |
-| `data/` | Input files for examples. |
+| `data/quickstart/` | Shared input images for Quick Start and recognition examples. |
+| `data/recognition/performance/` | Images with noise, blur or reduced resolution. |
+| `data/recognition/special-parameters/` | Australia Post samples and a damaged Code 39 image. |
+| `data/complex/` | Mailmark input for the complex barcode examples. |
+| `data/license/` | Optional local license files. Set `ASPOSE_BARCODE_NODEJS_LICENSE` to select a file. |
 | `output/` | Generated files. Git ignores this directory. |
 
-GitHub Actions runs `npm test` on pushes and pull requests. See the [CI workflow](.github/workflows/ci.yml).
+GitHub Actions runs `npm test` on pushes and pull requests. See the <a href="https://github.com/aspose-barcode/Aspose.BarCode-for-Node.js/blob/master/.github/workflows/ci.yml" target="_blank" rel="noopener noreferrer">CI workflow</a>.

@@ -1,7 +1,7 @@
 const { createReadStream, readFileSync } = require('node:fs');
 const { test } = require('node:test');
 const { asposebarcode } = require('aspose.barcode');
-const { fixture, png, readOne } = require('../../common/guide-support');
+const { fixture, readOne } = require('../../common/helpers');
 
 const { DecodeType } = asposebarcode.recognition;
 
