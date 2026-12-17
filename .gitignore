@@ -160,3 +160,4 @@ vite.config.ts.timestamp-*
 # Generated barcode images and local product licenses
 /output/
 *.lic
+/scripts/create-examples-archive.ps1
