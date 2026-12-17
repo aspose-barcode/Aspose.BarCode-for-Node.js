@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const { asposebarcode } = require('aspose.barcode');
-const { png, readOne, save } = require('../../common/guide-support');
+const { readOne, save } = require('../../common/helpers');
 
 const { BarcodeGenerator, EncodeTypes, TextAlignment } = asposebarcode.generation;
 const { DecodeType } = asposebarcode.recognition;

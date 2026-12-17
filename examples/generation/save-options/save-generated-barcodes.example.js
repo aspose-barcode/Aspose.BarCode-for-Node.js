@@ -3,7 +3,7 @@ const { readFileSync } = require('node:fs');
 const { Readable } = require('node:stream');
 const { test } = require('node:test');
 const { asposebarcode } = require('aspose.barcode');
-const { png, readOne, save } = require('../../common/guide-support');
+const { readOne, save } = require('../../common/helpers');
 
 const { BarCodeImageFormat, BarcodeGenerator, EncodeTypes } = asposebarcode.generation;
 const { DecodeType } = asposebarcode.recognition;
