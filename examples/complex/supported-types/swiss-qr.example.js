@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { asposebarcode } = require('aspose.barcode');
-const { licensed, png, readOne, save } = require('../../common/guide-support');
+const { licensed, readOne, save } = require('../../common/helpers');
 
 const { DecodeType } = asposebarcode.recognition;
 const {
