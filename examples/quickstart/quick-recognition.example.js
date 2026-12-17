@@ -1,54 +1,38 @@
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
-const { join } = require('node:path');
 const { test } = require('node:test');
 const { asposebarcode } = require('aspose.barcode');
-const { assertSingleBarcode } = require('../common/helpers');
-const { applyLicense } = require('../common/license');
-const { dataDirectory } = require('../common/paths');
+const { assertSingleBarcode, fixture } = require('../common/helpers');
 
 const {
     BarCodeConfidence, BarCodeReader, ChecksumValidation, DecodeType,
     InverseImageMode, QualitySettings, XDimensionMode
 } = asposebarcode.recognition;
 
-const fixtures = process.env.ASPOSE_BARCODE_FIXTURES
-    || join(dataDirectory, 'recognition', 'quickstart');
 const code39Text = 'QUICK-START-39';
 const qrText = 'https://example.com/quick-start';
 const gs1Text = '(01)09506000134352(10)LOT123(21)SERIAL7';
 const mixedTypes = [DecodeType.CODE_39, DecodeType.QR];
 const leftArea = { x: 0, y: 0, width: 940, height: 300 };
 const rightArea = { x: 960, y: 0, width: 240, height: 300 };
-const licenseApplied = applyLicense();
-
-function image(name) {
-    return join(fixtures, name);
-}
-
-function assertSingleResult(reader, expectedType, expectedText) {
-    // Evaluation mode returns the full payload for standard Code 39.
-    const checkFullText = licenseApplied || expectedType === DecodeType.CODE_39;
-    return assertSingleBarcode(reader, expectedType, checkFullText ? expectedText : undefined);
-}
 
 test('reads one requested type from a file', () => {
-    const reader = new BarCodeReader(image('code39.png'), null, DecodeType.CODE_39);
-    const result = assertSingleResult(reader, DecodeType.CODE_39, code39Text);
+    const reader = new BarCodeReader(fixture('code39.png'), null, DecodeType.CODE_39);
+    const result = assertSingleBarcode(reader, DecodeType.CODE_39, code39Text);
 
     assert.equal(result.getCodeTypeName(), 'Code39');
     assert.deepEqual(Buffer.from(result.getCodeBytes()), Buffer.from(code39Text, 'ascii'));
 });
 
 test('recognizes two requested types in a single image', () => {
-    const reader = new BarCodeReader(image('mixed.png'), null, mixedTypes);
+    const reader = new BarCodeReader(fixture('mixed.png'), null, mixedTypes);
     const types = reader.readBarCodes().map(result => result.getCodeType());
     assert.deepEqual(new Set(types), new Set(mixedTypes));
     assert.equal(types.length, 2);
 });
 
 test('finds both fixture types when searching all supported types', () => {
-    const reader = new BarCodeReader(image('mixed.png'), null, DecodeType.ALL_SUPPORTED_TYPES);
+    const reader = new BarCodeReader(fixture('mixed.png'), null, DecodeType.ALL_SUPPORTED_TYPES);
     const types = reader.readBarCodes().map(result => result.getCodeType());
     for (const type of mixedTypes) {
         assert.ok(types.includes(type), `Expected decode type ${type}`);
@@ -56,28 +40,28 @@ test('finds both fixture types when searching all supported types', () => {
 });
 
 test('reads the same image from a Buffer and a Base64 string', () => {
-    const bytes = readFileSync(image('code39.png'));
+    const bytes = readFileSync(fixture('code39.png'));
     for (const source of [bytes, bytes.toString('base64')]) {
         const reader = new BarCodeReader(source, null, DecodeType.CODE_39);
-        assertSingleResult(reader, DecodeType.CODE_39, code39Text);
+        assertSingleBarcode(reader, DecodeType.CODE_39, code39Text);
     }
 });
 
 test('reads only the QR code when scanning the right region', () => {
-    const reader = new BarCodeReader(image('mixed.png'), rightArea, mixedTypes);
-    assertSingleResult(reader, DecodeType.QR, qrText);
+    const reader = new BarCodeReader(fixture('mixed.png'), rightArea, mixedTypes);
+    assertSingleBarcode(reader, DecodeType.QR, qrText);
 });
 
 test('reads both symbols when scanning two regions', () => {
-    const reader = new BarCodeReader(image('mixed.png'), [leftArea, rightArea], mixedTypes);
+    const reader = new BarCodeReader(fixture('mixed.png'), [leftArea, rightArea], mixedTypes);
     const results = reader.readBarCodes();
     assert.equal(results.length, 2);
     assert.deepEqual(new Set(results.map(result => result.getCodeType())), new Set(mixedTypes));
 });
 
 test('reports the QR region and confidence', () => {
-    const reader = new BarCodeReader(image('qr.png'), null, DecodeType.QR);
-    const result = assertSingleResult(reader, DecodeType.QR, qrText);
+    const reader = new BarCodeReader(fixture('qr.png'), null, DecodeType.QR);
+    const result = assertSingleBarcode(reader, DecodeType.QR, qrText);
     const rectangle = result.getRegion().getRectangle();
 
     assert.ok(rectangle.width > 0 && rectangle.height > 0);
@@ -94,40 +78,40 @@ test('reads with each quality preset', () => {
     ];
 
     for (const [file, quality] of cases) {
-        const reader = new BarCodeReader(image(file), null, DecodeType.CODE_39);
+        const reader = new BarCodeReader(fixture(file), null, DecodeType.CODE_39);
         reader.setQualitySettings(quality);
-        assertSingleResult(reader, DecodeType.CODE_39, code39Text);
+        assertSingleBarcode(reader, DecodeType.CODE_39, code39Text);
     }
 });
 
 test('applies a minimum X-dimension in pixels', () => {
-    const reader = new BarCodeReader(image('code39.png'), null, DecodeType.CODE_39);
+    const reader = new BarCodeReader(fixture('code39.png'), null, DecodeType.CODE_39);
     const quality = QualitySettings.getNormalQuality();
     quality.setXDimension(XDimensionMode.USE_MINIMAL_X_DIMENSION);
     quality.setMinimalXDimension(2);
     reader.setQualitySettings(quality);
-    assertSingleResult(reader, DecodeType.CODE_39, code39Text);
+    assertSingleBarcode(reader, DecodeType.CODE_39, code39Text);
 });
 
 test('reads a light-on-dark QR code with inverse image recognition enabled', () => {
-    const reader = new BarCodeReader(image('inverted-qr.png'), null, DecodeType.QR);
+    const reader = new BarCodeReader(fixture('inverted-qr.png'), null, DecodeType.QR);
     const quality = QualitySettings.getNormalQuality();
     quality.setInverseImage(InverseImageMode.ENABLED);
     reader.setQualitySettings(quality);
-    assertSingleResult(reader, DecodeType.QR, qrText);
+    assertSingleBarcode(reader, DecodeType.QR, qrText);
 });
 
 test('reads a rotated QR code without rotating the input first', () => {
-    const reader = new BarCodeReader(image('rotated-qr.png'), null, DecodeType.QR);
-    assertSingleResult(reader, DecodeType.QR, qrText);
+    const reader = new BarCodeReader(fixture('rotated-qr.png'), null, DecodeType.QR);
+    assertSingleBarcode(reader, DecodeType.QR, qrText);
 });
 
 test('validates an optional Code 39 checksum', () => {
-    const reader = new BarCodeReader(image('code39-checksum.png'), null, DecodeType.CODE_39);
+    const reader = new BarCodeReader(fixture('code39-checksum.png'), null, DecodeType.CODE_39);
     reader.getBarcodeSettings().setChecksumValidation(ChecksumValidation.ON);
-    assertSingleResult(reader, DecodeType.CODE_39, code39Text + 'C');
+    assertSingleBarcode(reader, DecodeType.CODE_39, code39Text + 'C');
 
-    const noChecksum = new BarCodeReader(image('code39.png'), null, DecodeType.CODE_39);
+    const noChecksum = new BarCodeReader(fixture('code39.png'), null, DecodeType.CODE_39);
     noChecksum.getBarcodeSettings().setChecksumValidation(ChecksumValidation.ON);
     assert.deepEqual(noChecksum.readBarCodes(), []);
 });
@@ -136,13 +120,13 @@ test('reuses the reader for a batch of images', () => {
     const reader = new BarCodeReader();
     reader.setBarCodeReadType(DecodeType.CODE_39);
     for (const [file, payload] of [['code39.png', code39Text], ['code39-batch.png', 'BATCH-SAMPLE-39']]) {
-        reader.setBarCodeImage(image(file));
-        assertSingleResult(reader, DecodeType.CODE_39, payload);
+        reader.setBarCodeImage(fixture(file));
+        assertSingleBarcode(reader, DecodeType.CODE_39, payload);
     }
 });
 
 test('returns an empty result array for a valid image without barcodes', () => {
-    const reader = new BarCodeReader(image('blank.png'), null, DecodeType.CODE_39);
+    const reader = new BarCodeReader(fixture('blank.png'), null, DecodeType.CODE_39);
     assert.deepEqual(reader.readBarCodes(), []);
 });
 
@@ -174,10 +158,10 @@ const symbologies = [
 
 for (const [label, file, type, payload, useHighQuality] of symbologies) {
     test(`recognizes ${label}`, () => {
-        const reader = new BarCodeReader(image(file), null, type);
+        const reader = new BarCodeReader(fixture(file), null, type);
         if (useHighQuality) {
             reader.setQualitySettings(QualitySettings.getHighQuality());
         }
-        assertSingleResult(reader, type, payload);
+        assertSingleBarcode(reader, type, payload);
     });
 }
